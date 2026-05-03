@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Travel Risk PWA</title>
+<style>body{font-family:Arial;margin:0}header,nav{padding:12px;background:#111;color:#fff}main{padding:12px}.screen{display:none}.screen.active{display:block}.card{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px}button{padding:8px 12px}</style>
+</head>
+<body>
+<header>Travel Risk MVP</header>
+<nav>
+<button onclick="show('a1')">A1 Plan</button>
+<button onclick="show('a2')">A2 Routes</button>
+<button onclick="show('b1')">B1 Live</button>
+<button onclick="show('c1')">C1 Report</button>
+</nav>
+<main>
+<section id="a1" class="screen active"><h3>A1 Plan Trip</h3><input placeholder="Origin"><input placeholder="Destination"><button onclick="show('a2')">Assess Routes</button></section>
+<section id="a2" class="screen"><h3>A2 Route Options</h3><div class="card">Route 1 • 2h30 • Risk: Guarded <button onclick="show('b1')">Start Trip</button></div><div class="card">Route 2 • 2h50 • Risk: Low</div></section>
+<section id="b1" class="screen"><h3>B1 Live Trip</h3><p>High-confidence roadblock reported 8km ahead.</p><button>Reroute safer</button><button>I am safe</button></section>
+<section id="c1" class="screen"><h3>C1 Report Incident</h3><select><option>Roadblock</option><option>Robbery</option></select><input placeholder="Severity 1-5"><button>Submit report</button></section>
+</main>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body>
+</html>
